@@ -21,6 +21,7 @@ class AuthProvider extends ChangeNotifier {
   bool get isAuthenticated => _isAuthenticated;
   String? get userRole => _userRole;
   String? get userEmail => _email;
+  int? get usuarioId => _usuarioId;
   int? get clienteId => _clienteId;
   int? get tecnicoId => _tecnicoId;
   String? get errorMessage => _errorMessage;
@@ -42,15 +43,16 @@ class AuthProvider extends ChangeNotifier {
   Future<void> _fetchUserProfile() async {
     try {
       final payload = await _authService.getCurrentUser();
-      print('AUTH PROVIDER: User profile fetched successfully');
-      print('AUTH PROVIDER Payload: $payload');
+      print('AUTH PROVIDER: Profile received. ID: ${payload['id']}, Role: ${payload['type']}');
       
-      _isAuthenticated = true;
-      _usuarioId = payload['usuario_id'];
-      _email = payload['email'];
-      _userRole = payload['rol'];
+      _usuarioId = payload['id'];
+      _email = payload['correo'];
+      _userRole = payload['type']?.toString().toLowerCase();
       _clienteId = payload['cliente_id'];
       _tecnicoId = payload['tecnico_id'];
+      
+      _isAuthenticated = true;
+      print('AUTH PROVIDER: State updated. Authenticated: $_isAuthenticated, Role: $_userRole');
       
     } catch (e) {
       print('AUTH PROVIDER Profile Fetch Error: $e');

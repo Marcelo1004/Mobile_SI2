@@ -469,13 +469,13 @@ class _ReportarIncidenteScreenState extends State<ReportarIncidenteScreen> {
 
   Future<void> _enviarSolicitud(BuildContext context, FlujoClienteProvider provider) async {
     final auth = context.read<AuthProvider>();
-    if (auth.clienteId == null) {
-      _showWarning('Error: Cliente no identificado');
+    if (auth.usuarioId == null) {
+      _showWarning('Error: Usuario no identificado');
       return;
     }
 
     final ok = await provider.reportarIncidente(
-      clienteId: auth.clienteId!,
+      clienteId: auth.usuarioId!,
       vehiculoId: _selectedVehiculoId!,
       descripcion: _descripcionController.text.trim(),
       lat: -17.7833,

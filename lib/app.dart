@@ -24,13 +24,15 @@ class VeltraApp extends StatelessWidget {
             );
           }
           if (auth.isAuthenticated) {
-            if (auth.userRole == 'cliente') {
+            final role = auth.userRole?.toLowerCase();
+            if (role == 'cliente') {
               return const HomeClienteScreen();
-            } else if (auth.userRole == 'tecnico') {
+            } else if (role == 'tecnico') {
               return const HomeTecnicoScreen();
-            } else if (auth.userRole == 'staff' || auth.userRole == 'empresa') {
+            } else if (role == 'staff' || role == 'empresa') {
               return const HomeEncargadoScreen();
             }
+            print('APP: Role "$role" not recognized, showing Login');
           }
           return const LoginScreen();
         },
